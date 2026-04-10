@@ -1,7 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, APIRouter
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Biblical RAG API")
+router = APIRouter(prefix="/api")
 
 app.add_middleware(
     CORSMiddleware,
@@ -11,12 +12,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-@app.get("/")
-def root():
-    return {"message": "Hello World from Biblical RAG API"}
-
-
-@app.get("/health")
+@router.get("/health")
 def health():
     return {"status": "ok"}
+
+app.include_router(router)
